@@ -1,10 +1,10 @@
 {
-  "version": "2026.11.26",
+  "version": "2026.11.27",
   "notes": {
-    "it": ["Angoli più arrotondati per i riquadri della dashboard e le finestre", "Campi e pulsanti con bordi più morbidi, mantenendo lo stile minimal"],
-    "en": ["More rounded dashboard cards and dialogs", "Softer corners on fields and buttons, keeping the minimal style"],
-    "es": ["Esquinas más redondeadas en los paneles y las ventanas", "Bordes más suaves en campos y botones, manteniendo el estilo minimalista"],
-    "fr": ["Coins plus arrondis pour les panneaux et les fenêtres", "Bords plus doux pour les champs et les boutons, en conservant le style minimaliste"],
-    "de": ["Stärker abgerundete Dashboard-Karten und Dialoge", "Weichere Ecken an Feldern und Schaltflächen bei minimalistischem Stil"]
+    "it": ["Le uscite nella lista dei movimenti tornano in rosso", "Le entrate restano in verde"],
+    "en": ["Expenses in the transactions list are red again", "Income stays green"],
+    "es": ["Los gastos en la lista de movimientos vuelven a ser rojos", "Los ingresos siguen en verde"],
+    "fr": ["Les dépenses de la liste des mouvements redeviennent rouges", "Les revenus restent en vert"],
+    "de": ["Ausgaben in der Bewegungsliste sind wieder rot", "Einnahmen bleiben grün"]
   }
 }

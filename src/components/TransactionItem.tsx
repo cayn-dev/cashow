@@ -76,7 +76,7 @@ export function TransactionItem({ transaction, onDelete, onEdit, currencySymbol 
 
       <div className="flex items-center gap-1 shrink-0">
         <motion.span
-          className={cn('font-display font-semibold text-base sm:text-lg whitespace-nowrap tracking-tight tabular-nums', isIncome ? 'text-success' : 'text-foreground')}
+          className={cn('font-display font-semibold text-base sm:text-lg whitespace-nowrap tracking-tight tabular-nums', isIncome ? 'text-success' : 'text-destructive')}
           initial={{ scale: 0.8 }}
           animate={{ scale: 1 }}
           transition={{ type: 'spring', stiffness: 500, damping: 20 }}
