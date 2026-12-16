@@ -25,7 +25,7 @@ export function GlassCard({
       onClick={onClick}
       className={cn(
         elevated ? 'glass-panel-elevated' : 'glass-panel',
-        'p-5',
+        'p-5 sm:p-6',
         hover && 'transition-all duration-300',
         glow && 'glow',
         className

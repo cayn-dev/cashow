@@ -99,12 +99,12 @@ const Index = () => {
         description="Cashow: la finanza personale in versione editoriale. Nero, oro e serif per un controllo elegante delle tue entrate e uscite."
         path="/"
       />
-      <div className="min-h-dvh flex w-full text-foreground relative">
+      <div className="cashow-app min-h-dvh flex w-full text-foreground relative">
         <div aria-hidden className="wash-navy fixed inset-0 z-0 pointer-events-none" />
         <AuroraBackground intensity="subtle" />
 
 
-        <div className="relative z-10 min-w-0 flex-1 flex flex-col">
+        <div className="app-content relative z-10 min-w-0 flex-1 flex flex-col">
           <TopBar
             onLock={settings.lockApp}
             pinEnabled={settings.pinEnabled}
@@ -112,7 +112,7 @@ const Index = () => {
             viewLabel={viewLabel}
           />
 
-          <main className="flex-1 px-3 sm:px-6 lg:px-8 py-6 pb-32 max-w-[1480px] w-full mx-auto">
+          <main className="app-main flex-1 px-4 sm:px-8 lg:px-10 py-8 pb-32 max-w-[1480px] w-full mx-auto">
             {currentView === 'dashboard' && (
               <DashboardView
                 monthlyIncome={store.monthlyIncome}

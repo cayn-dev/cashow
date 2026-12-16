@@ -1,10 +1,30 @@
 {
-  "version": "2026.11.27",
+  "version": "2026.12.16",
   "notes": {
-    "it": ["Le uscite nella lista dei movimenti tornano in rosso", "Le entrate restano in verde"],
-    "en": ["Expenses in the transactions list are red again", "Income stays green"],
-    "es": ["Los gastos en la lista de movimientos vuelven a ser rojos", "Los ingresos siguen en verde"],
-    "fr": ["Les dépenses de la liste des mouvements redeviennent rouges", "Les revenus restent en vert"],
-    "de": ["Ausgaben in der Bewegungsliste sind wieder rot", "Einnahmen bleiben grün"]
+    "it": [
+      "Nuovo design minimal: dashboard strutturata, superfici raffinate e angoli morbidi",
+      "Navigazione laterale su computer e barra compatta su telefono",
+      "Nuova introduzione e transizioni più fluide"
+    ],
+    "en": [
+      "New minimal design with a structured dashboard and refined rounded surfaces",
+      "Desktop sidebar and compact mobile navigation",
+      "Redesigned introduction and smoother transitions"
+    ],
+    "es": [
+      "Nuevo diseño minimalista con panel organizado y superficies refinadas",
+      "Navegación lateral en ordenador y compacta en móvil",
+      "Nueva presentación y transiciones más fluidas"
+    ],
+    "fr": [
+      "Nouveau design minimaliste et tableau de bord structuré",
+      "Navigation latérale sur ordinateur et compacte sur mobile",
+      "Nouvelle présentation et transitions plus fluides"
+    ],
+    "de": [
+      "Neues minimalistisches Design und strukturiertes Dashboard",
+      "Seitennavigation am Computer und kompakte mobile Navigation",
+      "Neue Einführung und flüssigere Übergänge"
+    ]
   }
 }

@@ -74,7 +74,7 @@ export function ExpenseChart({ data, transactions = [] }: ExpenseChartProps) {
     <div className="flex items-center justify-between mb-5">
       <div className="min-w-0">
         <div className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-1">
-          {t('chart.overview') || 'Overview'}
+          {t('dashboard.monthlyExpenses')}
         </div>
         <h3 className="font-display font-bold text-xl leading-none tracking-tight">
           {mode === 'donut' ? t('chart.expensesByCategory') : t('chart.trend')}

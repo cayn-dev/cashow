@@ -31,7 +31,7 @@ import {
 import { Transaction, SavingsGoal, CategoryType } from '@/types/finance';
 import { GlassEmptyState } from '@/components/ui/glass-empty-state';
 import { Button } from '@/components/ui/button';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface DashboardViewProps {
   monthlyIncome: number;
@@ -87,6 +87,7 @@ export function DashboardView({
   openAddTxTick = 0,
   onOpenSettings,
 }: DashboardViewProps) {
+  const reducedMotion = useReducedMotion();
   const insights = useInsights(allTransactions);
   const { t, language } = useLanguage();
   const settings = useSettings();
@@ -153,44 +154,24 @@ export function DashboardView({
     switch (id) {
       case 'hero':
         return (
-          <section className="relative overflow-hidden noir-card p-6 sm:p-10">
-            <div className="relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+          <section className="balance-card relative overflow-hidden p-6 sm:p-8">
+            <div className="balance-orbit" aria-hidden="true"><span /><span /><span /></div>
+            <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
               <div className="min-w-0">
-                <div className="text-[11px] uppercase tracking-[0.24em] text-muted-foreground flex items-center gap-2 mb-3">
-                  {greeting}
+                <p className="text-xs font-medium text-muted-foreground mb-5">{t('dashboard.monthlyBalance')}</p>
+                <div data-sensitive className="balance-value sensitive-amount font-semibold tabular-nums tracking-[-0.06em] leading-none">
+                  <span className="text-muted-foreground font-normal">{currencySymbol}</span>{monthlyBalance.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                 </div>
-                <p className="mt-1 text-muted-foreground max-w-xl font-sans">{t('dashboard.subtitle')}</p>
-                
-              </div>
-
-              <div className="shrink-0 sm:min-w-[260px]">
-                <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground mb-2">
-                  {t('dashboard.monthlyBalance')}
-                </div>
-                <div
-                  className="font-sans font-semibold text-5xl sm:text-6xl leading-none tracking-tight tabular-nums text-foreground sensitive-amount"
-                  data-sensitive
-                >
-                  {currencySymbol}
-                  {monthlyBalance.toLocaleString(undefined, { maximumFractionDigits: 0 })}
-                </div>
-                <div className="mt-3 flex items-center gap-3">
-                  <div className="flex-1 h-1.5 rounded-full bg-muted overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${savingsRate}%` }}
-                      transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-                      className="h-full rounded-full"
-                      style={{ background: 'hsl(var(--foreground))' }}
-                    />
+                <div className="mt-6 flex items-center gap-3 max-w-[240px]">
+                  <div className="flex-1 h-1 rounded-full bg-muted overflow-hidden">
+                    <motion.div initial={{ width: 0 }} animate={{ width: `${savingsRate}%` }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }} className="h-full rounded-full bg-foreground" />
                   </div>
-                  <span className="text-xs text-muted-foreground tabular-nums font-sans">
-                    {savingsRate.toFixed(0)}%
-                  </span>
+                  <span className="text-xs text-muted-foreground tabular-nums">{savingsRate.toFixed(0)}%</span>
                 </div>
-                <div className="mt-4">
-                  <AddTransactionDialog onAdd={onAddTransaction} open={addOpen} onOpenChange={setAddOpen} />
-                </div>
+              </div>
+              <div className="flex flex-col gap-4 sm:items-end">
+                <span className="text-xs text-muted-foreground border border-border rounded-full px-3 py-1.5">{new Date().toLocaleDateString(language, { month: 'long', year: 'numeric' })}</span>
+                <AddTransactionDialog onAdd={onAddTransaction} open={addOpen} onOpenChange={setAddOpen} />
               </div>
             </div>
           </section>
@@ -198,7 +179,7 @@ export function DashboardView({
 
       case 'stats':
         return (
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4">
             <StatCard
               title={t('dashboard.monthlyIncome')}
               value={`${currencySymbol}${monthlyIncome.toLocaleString()}`}
@@ -249,7 +230,7 @@ export function DashboardView({
         return (
           <GlassCard>
             <div className="flex items-center justify-between mb-4">
-              <h2 className="font-display italic text-2xl">{t('dashboard.recentTransactions')}</h2>
+              <h2 className="font-display text-lg">{t('dashboard.recentTransactions')}</h2>
               <Button
                 variant="ghost"
                 size="sm"
@@ -294,13 +275,13 @@ export function DashboardView({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="dashboard-layout space-y-6">
       {/* ===== Fixed header ===== */}
       <div className="flex items-end justify-between gap-4 flex-wrap">
-        <h1 className="font-display italic text-4xl sm:text-5xl xl:text-6xl leading-[0.95] tracking-tight text-foreground">
+        <div><p className="text-xs text-muted-foreground mb-2">{greeting}</p><h1 className="font-display text-3xl sm:text-4xl leading-tight tracking-tight text-foreground">
           {t('dashboard.title')}
-          <span className="text-gold">.</span>
-        </h1>
+          
+        </h1><p className="text-sm text-muted-foreground mt-2">{t('dashboard.subtitle')}</p></div>
         <div className="flex items-center gap-2">
           {editMode && (
             <Button
@@ -363,11 +344,15 @@ export function DashboardView({
       )}
 
       {/* ===== Widgets ===== */}
-      {visible.map(id => {
+      <div className="dashboard-widgets grid grid-cols-1 xl:grid-cols-12 gap-5">
+      {visible.map((id, index) => {
         const content = renderWidget(id);
         if (!content && !editMode) return null;
         return (
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: reducedMotion || settings.reducedMotion ? 0 : 0.5, delay: reducedMotion || settings.reducedMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
             key={id}
             draggable={editMode}
             onDragStart={() => setDragId(id)}
@@ -375,8 +360,8 @@ export function DashboardView({
             onDrop={() => handleDrop(id)}
             className={
               editMode
-                ? 'relative rounded-3xl ring-1 ring-primary/30 ring-offset-2 ring-offset-background p-1 cursor-grab active:cursor-grabbing'
-                : 'relative'
+                ? 'xl:col-span-12 relative rounded-3xl ring-1 ring-primary/30 ring-offset-2 ring-offset-background p-1 cursor-grab active:cursor-grabbing'
+                : `relative min-w-0 ${id === 'chart' ? 'xl:col-span-7' : id === 'recent' ? 'xl:col-span-5' : 'xl:col-span-12'}`
             }
           >
             {editMode && (
@@ -426,9 +411,10 @@ export function DashboardView({
                 </GlassCard>
               )}
             </div>
-          </div>
+          </motion.div>
         );
       })}
+      </div>
 
       <AIChatDialog
         transactions={allTransactions}

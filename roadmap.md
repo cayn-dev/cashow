@@ -11,3 +11,5 @@
 - [x] Update release version and notes in all five languages.
 - [x] Improve and verify income/expense categorization, live suggestions, and manual category protection.
 - [x] Cloud-synced custom categories; wider desktop settings; Apple-style liquid glass.
+
+- [ ] Renew visual design: desktop navigation, dashboard composition, shared surfaces and introduction; verify desktop and phone.

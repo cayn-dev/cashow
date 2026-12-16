@@ -36,16 +36,16 @@ export function StatCard({
     <GlassCard
       onClick={onClick}
       className={cn(
-        'animate-slide-up opacity-0',
-        onClick && 'cursor-pointer hover:scale-[1.02] transition-transform',
+        'stat-card',
+        onClick && 'cursor-pointer',
         delay && `delay-${delay}`
       )}
       style={{ animationDelay: `${delay}ms`, animationFillMode: 'forwards' }}
     >
       <div className="flex items-start justify-between">
-        <div className="space-y-1">
+        <div className="space-y-3">
           <p className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground font-medium">{title}</p>
-          <p data-sensitive className={cn('text-2xl font-display font-semibold tracking-[-0.02em] tabular-nums sensitive-amount', variantStyles[variant])}>
+          <p data-sensitive className={cn('text-3xl font-display font-semibold tracking-[-0.02em] tabular-nums sensitive-amount', variantStyles[variant])}>
             {value}
           </p>
           {subtitle && (

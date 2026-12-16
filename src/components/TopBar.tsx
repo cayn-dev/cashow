@@ -24,18 +24,18 @@ export function TopBar({ onLock, pinEnabled, onLogout, viewLabel }: TopBarProps)
   });
 
   return (
-    <header className="glass-topbar sticky top-0 z-30 flex items-center gap-3 h-14 px-3 sm:px-5">
+    <header className="glass-topbar sticky top-0 z-30 flex items-center gap-3 h-16 px-4 sm:px-8 lg:px-10">
 
-      <div className="hidden md:flex items-baseline gap-3 min-w-0 flex-1">
-        <span className="font-display italic text-lg text-foreground/90 truncate">
+      <div className="flex items-center gap-3 min-w-0 flex-1"><span className="lg:hidden font-bold text-xl tracking-tight">cashow.</span>
+        <span className="hidden lg:inline text-sm text-foreground/90 truncate">
           {viewLabel}
         </span>
-        <span className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground truncate">
+        <span className="hidden md:inline text-xs text-muted-foreground truncate border-l border-border pl-3">
           {dateLabel}
         </span>
       </div>
 
-      <div className="flex-1 md:hidden" />
+      
 
       <div className="flex items-center gap-0.5">
         <InstallPWAButton />
