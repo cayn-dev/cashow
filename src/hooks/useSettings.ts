@@ -107,6 +107,7 @@ interface Settings {
 }
 
 const SETTINGS_KEY = 'finance_settings';
+const EDITORIAL_THEME_KEY = 'cashow_editorial_light_v1';
 
 /** Current month key used for the spending-limit history: 'YYYY-MM'. */
 export function monthKey(d: Date = new Date()): string {
@@ -153,7 +154,7 @@ export const dateFormatLabels: Record<DateFormat, string> = {
 };
 
 const defaultSettings: Settings = {
-  theme: 'dark',
+  theme: 'light',
   accentColorId: 'mono',
   currency: 'EUR',
   currencySymbol: '€',
@@ -223,7 +224,14 @@ export function useSettings() {
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
-        return { ...defaultSettings, ...parsed };
+        const merged = { ...defaultSettings, ...parsed };
+        // Move existing users to the selected editorial direction once; later choices win.
+        if (!localStorage.getItem(EDITORIAL_THEME_KEY)) {
+          merged.theme = 'light';
+          localStorage.setItem(EDITORIAL_THEME_KEY, 'applied');
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+        }
+        return merged;
       } catch {
         return defaultSettings;
       }
@@ -250,14 +258,13 @@ export function useSettings() {
     return false;
   });
 
-  // Apply theme
+  // Apply the selected theme on every screen, including landing and authentication.
   useEffect(() => {
     const root = document.documentElement;
-    if (settings.theme === 'light') {
-      root.classList.add('light-theme');
-    } else {
-      root.classList.remove('light-theme');
-    }
+    const isLight = settings.theme === 'light';
+    root.classList.toggle('light-theme', isLight);
+    root.classList.toggle('dark-theme', !isLight);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f7f4ee' : '#080808');
   }, [settings.theme]);
 
   // Apply accent color → updates --primary, --primary-glow, --accent, --ring

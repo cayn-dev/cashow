@@ -192,7 +192,7 @@ export function ExpenseChart({ data, transactions = [] }: ExpenseChartProps) {
                     transition={{ delay: index * 0.04, duration: 0.3 }}
                     className={cn(
                       'flex items-center gap-3 p-2 rounded-xl transition-all cursor-default',
-                      isActive && 'bg-white/[0.04]'
+                      isActive && 'bg-muted/60'
                     )}
                     onMouseEnter={() => setActiveIndex(index)}
                     onMouseLeave={() => setActiveIndex(null)}
@@ -215,7 +215,7 @@ export function ExpenseChart({ data, transactions = [] }: ExpenseChartProps) {
                           €{item.value.toLocaleString()}
                         </span>
                       </div>
-                      <div className="mt-1 h-1 rounded-full bg-white/[0.05] overflow-hidden">
+                      <div className="mt-1 h-1 rounded-full bg-muted overflow-hidden">
                         <motion.div
                           initial={{ width: 0 }}
                           animate={{ width: `${pct}%` }}

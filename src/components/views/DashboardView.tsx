@@ -278,7 +278,7 @@ export function DashboardView({
     <div className="dashboard-layout space-y-6">
       {/* ===== Fixed header ===== */}
       <div className="flex items-end justify-between gap-4 flex-wrap">
-        <div><p className="text-xs text-muted-foreground mb-2">{greeting}</p><h1 className="font-display text-3xl sm:text-4xl leading-tight tracking-tight text-foreground">
+        <div><p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-3">{greeting}</p><h1 className="font-display leading-tight text-foreground">
           {t('dashboard.title')}
           
         </h1><p className="text-sm text-muted-foreground mt-2">{t('dashboard.subtitle')}</p></div>

@@ -3,11 +3,9 @@ import { HelmetProvider } from "react-helmet-async";
 import App from "./App.tsx";
 import "./index.css";
 
-// Premium typography: Syne for display, Plus Jakarta Sans for body
-import "@fontsource/syne/500.css";
-import "@fontsource/syne/600.css";
-import "@fontsource/syne/700.css";
-import "@fontsource/syne/800.css";
+// Editorial typography: Instrument Serif for display, Plus Jakarta Sans for UI.
+import "@fontsource/instrument-serif/400.css";
+import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/plus-jakarta-sans/index.css";
 
 createRoot(document.getElementById("root")!).render(

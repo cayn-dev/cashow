@@ -1,30 +1,30 @@
 {
-  "version": "2026.12.16",
+  "version": "2026.12.18",
   "notes": {
     "it": [
-      "Nuovo design minimal: dashboard strutturata, superfici raffinate e angoli morbidi",
-      "Navigazione laterale su computer e barra compatta su telefono",
-      "Nuova introduzione e transizioni più fluide"
+      "Nuovo stile chiaro editoriale con superfici avorio e contrasti più netti",
+      "Titoli serif, dashboard più ariosa e navigazione completamente coordinata",
+      "Introduzione, accesso, impostazioni e finestre rinnovati; tema scuro sempre disponibile"
     ],
     "en": [
-      "New minimal design with a structured dashboard and refined rounded surfaces",
-      "Desktop sidebar and compact mobile navigation",
-      "Redesigned introduction and smoother transitions"
+      "New editorial light style with ivory surfaces and crisper contrast",
+      "Serif headings, an airier dashboard and fully coordinated navigation",
+      "Redesigned landing, sign-in, settings and dialogs; dark theme still available"
     ],
     "es": [
-      "Nuevo diseño minimalista con panel organizado y superficies refinadas",
-      "Navegación lateral en ordenador y compacta en móvil",
-      "Nueva presentación y transiciones más fluidas"
+      "Nuevo estilo editorial claro con superficies marfil y contraste más nítido",
+      "Títulos serif, panel más espacioso y navegación coordinada",
+      "Presentación, acceso, ajustes y ventanas renovados; tema oscuro disponible"
     ],
     "fr": [
-      "Nouveau design minimaliste et tableau de bord structuré",
-      "Navigation latérale sur ordinateur et compacte sur mobile",
-      "Nouvelle présentation et transitions plus fluides"
+      "Nouveau style éditorial clair avec surfaces ivoire et contrastes nets",
+      "Titres serif, tableau de bord aéré et navigation coordonnée",
+      "Présentation, connexion, réglages et fenêtres renouvelés ; thème sombre disponible"
     ],
     "de": [
-      "Neues minimalistisches Design und strukturiertes Dashboard",
-      "Seitennavigation am Computer und kompakte mobile Navigation",
-      "Neue Einführung und flüssigere Übergänge"
+      "Neuer heller Editorial-Stil mit Elfenbeinflächen und klaren Kontrasten",
+      "Serifen-Titel, luftigeres Dashboard und abgestimmte Navigation",
+      "Startseite, Anmeldung, Einstellungen und Dialoge erneuert; dunkles Design weiterhin verfügbar"
     ]
   }
 }

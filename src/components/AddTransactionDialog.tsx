@@ -283,8 +283,8 @@ export function AddTransactionDialog({ onAdd, onEdit, transaction, trigger, open
           style={{
             background:
               type === 'income'
-                ? 'linear-gradient(180deg, hsl(169 61% 18%) 0%, transparent 100%)'
-                : 'linear-gradient(180deg, hsl(351 61% 18%) 0%, transparent 100%)',
+                ? 'linear-gradient(180deg, hsl(var(--success) / 0.10) 0%, transparent 100%)'
+                : 'linear-gradient(180deg, hsl(var(--destructive) / 0.08) 0%, transparent 100%)',
           }}
         />
         <DialogHeader>
@@ -341,7 +341,7 @@ export function AddTransactionDialog({ onAdd, onEdit, transaction, trigger, open
                 'relative rounded-full px-5 h-11 border-0 tap-shrink transition-all duration-300',
                 type === 'expense'
                   ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90 scale-105 shadow-[0_0_24px_hsl(var(--destructive)/0.5)]'
-                  : 'bg-white/5 text-foreground/70 hover:bg-white/10'
+                  : 'bg-muted/60 text-foreground/70 hover:bg-muted'
               )}
             >
               <TrendingDown className="w-4 h-4 mr-2" strokeWidth={1.8} />
@@ -355,7 +355,7 @@ export function AddTransactionDialog({ onAdd, onEdit, transaction, trigger, open
                 'relative rounded-full px-5 h-11 border-0 tap-shrink transition-all duration-300',
                 type === 'income'
                   ? 'bg-success text-success-foreground hover:bg-success/90 scale-105 shadow-[0_0_24px_hsl(var(--success)/0.5)]'
-                  : 'bg-white/5 text-foreground/70 hover:bg-white/10'
+                  : 'bg-muted/60 text-foreground/70 hover:bg-muted'
               )}
             >
               <TrendingUp className="w-4 h-4 mr-2" strokeWidth={1.8} />

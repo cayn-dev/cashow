@@ -57,7 +57,7 @@ export function InstallPWAButton() {
         variant="outline"
         size="sm"
         onClick={handleClick}
-        className="rounded-full border-white/15 bg-white/[0.04] hover:bg-white/[0.08]"
+        className="rounded-full border-border bg-card hover:bg-accent"
       >
         <Download className="w-4 h-4 mr-2" />
         {t('install.button')}

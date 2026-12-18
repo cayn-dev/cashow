@@ -95,8 +95,8 @@ const Index = () => {
   return (
     <>
       <Seo
-        title="Cashow — Editorial Personal Finance"
-        description="Cashow: la finanza personale in versione editoriale. Nero, oro e serif per un controllo elegante delle tue entrate e uscite."
+        title="Cashow — La tua finanza, con chiarezza"
+        description="Cashow: entrate, uscite, budget e obiettivi in un'esperienza editoriale chiara, essenziale e personale."
         path="/"
       />
       <div className="cashow-app min-h-dvh flex w-full text-foreground relative">

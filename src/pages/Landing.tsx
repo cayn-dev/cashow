@@ -22,7 +22,7 @@ export default function Landing() {
   return (
     <div className="cashow-landing min-h-screen bg-background text-foreground overflow-x-hidden">
       <Seo title="Cashow — La tua finanza, con chiarezza" description="Gestisci spese, entrate e obiettivi con Cashow. Un modo semplice per vedere il tuo denaro con chiarezza." path="/welcome" image="/welcome-cover.png" />
-      <nav className="max-w-6xl mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
+      <nav className="max-w-[1240px] mx-auto px-5 sm:px-8 h-24 flex items-center justify-between gap-4">
         <span className="font-semibold text-2xl tracking-[-0.06em]">cashow.</span>
         <div className="flex items-center gap-2">
           <div className="flex rounded-full border border-border p-1 mr-2">
@@ -32,11 +32,11 @@ export default function Landing() {
         </div>
       </nav>
       <main>
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 lg:pt-20 pb-16">
+        <section className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-10 lg:pt-20 pb-20">
           <div className="grid lg:grid-cols-2 gap-14 lg:gap-16 items-center">
             <motion.div {...reveal}>
               <span className="inline-flex items-center gap-2 text-xs text-muted-foreground mb-7 border border-border rounded-full px-3 py-1.5"><span className="w-1.5 h-1.5 rounded-full bg-success" />{t('landing.badge')}</span>
-              <h1 className="text-[clamp(2.8rem,5.8vw,5rem)] leading-[1.04] tracking-[-0.06em] font-medium">{t('landing.heroTitle')}<br /><span className="text-muted-foreground">{t('landing.heroHighlight')}</span></h1>
+              <h1 className="text-[clamp(2.8rem,5.8vw,5rem)] leading-[1.04] tracking-[-0.06em] font-medium">{t('landing.heroTitle')}<br /><span className="landing-highlight">{t('landing.heroHighlight')}</span></h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-md mt-7 mb-8">{t('landing.heroDesc')}</p>
               <div className="flex flex-wrap gap-3">
                 <Button size="lg" onClick={() => navigate('/auth')}>{t('landing.createAccount')}<ArrowUpRight className="w-4 h-4" /></Button>
@@ -60,7 +60,7 @@ export default function Landing() {
           <motion.div {...reveal} className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10"><h2 className="text-3xl sm:text-4xl tracking-tight max-w-md">{t('landing.featuresTitle')}</h2><p className="text-sm text-muted-foreground max-w-sm leading-relaxed">{t('landing.featuresDesc')}</p></motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">{icons.map((Icon, i) => <motion.article key={i} {...reveal} transition={{ duration: 0.5, delay: reduced ? 0 : (i % 3) * 0.08 }} className="feature-tile p-6 sm:p-7 rounded-3xl border border-border"><div className="flex justify-between items-start mb-8"><Icon className="w-5 h-5 text-muted-foreground" /><span className="text-xs text-muted-foreground tabular-nums">0{i + 1}</span></div><h3 className="text-lg mb-2">{t(`landing.feat${i + 1}Title`)}</h3><p className="text-sm text-muted-foreground leading-relaxed">{t(`landing.feat${i + 1}Desc`)}</p></motion.article>)}</div>
         </section>
-        <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20"><motion.div {...reveal} className="rounded-[2rem] bg-muted border border-border p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8"><div><h2 className="text-3xl tracking-tight max-w-lg">{t('landing.ctaTitle')}</h2><p className="mt-4 text-muted-foreground text-sm max-w-lg">{t('landing.ctaDesc')}</p></div><Button size="lg" onClick={() => navigate('/auth')}>{t('landing.ctaButton')}<ArrowRight className="w-4 h-4" /></Button></motion.div></section>
+        <section className="max-w-6xl mx-auto px-5 sm:px-8 py-20"><motion.div {...reveal} className="landing-cta rounded-[2rem] bg-muted border border-border p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8"><div><h2 className="text-3xl tracking-tight max-w-lg">{t('landing.ctaTitle')}</h2><p className="mt-4 text-muted-foreground text-sm max-w-lg">{t('landing.ctaDesc')}</p></div><Button size="lg" onClick={() => navigate('/auth')}>{t('landing.ctaButton')}<ArrowRight className="w-4 h-4" /></Button></motion.div></section>
       </main>
       <footer className="max-w-6xl mx-auto px-5 sm:px-8 py-8 border-t border-border flex flex-wrap justify-between gap-4 text-xs text-muted-foreground"><span>© 2026 Cashow · Made by Jacopo Ferrieri</span><div className="flex gap-5"><Link to="/privacy">{t('landing.privacy')}</Link><Link to="/auth">{t('landing.login')}</Link></div></footer>
     </div>

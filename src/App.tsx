@@ -14,6 +14,7 @@ import Index from "./pages/Index";
  import OAuthConsent from "./pages/OAuthConsent";
 import { UpdatePrompt } from "./components/UpdatePrompt";
 import { Loader2 } from "lucide-react";
+import { useSettings } from "@/hooks/useSettings";
 
 // Capture invite token immediately so it survives the auth/landing redirect
 if (typeof window !== 'undefined') {
@@ -25,6 +26,11 @@ if (typeof window !== 'undefined') {
 }
 
 const queryClient = new QueryClient();
+
+function AppTheme() {
+  useSettings();
+  return null;
+}
 
  // Protected route wrapper - allows authenticated users AND guests
  function ProtectedRoute({ children }: { children: React.ReactNode }) {
@@ -49,6 +55,7 @@ const App = () => (
   <QueryClientProvider client={queryClient}>
      <AuthProvider>
        <LanguageProvider>
+         <AppTheme />
          <TooltipProvider>
            <Toaster />
            <Sonner />
