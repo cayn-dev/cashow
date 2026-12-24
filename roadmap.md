@@ -12,7 +12,9 @@
 - [x] Improve and verify income/expense categorization, live suggestions, and manual category protection.
 - [x] Cloud-synced custom categories; wider desktop settings; Apple-style liquid glass.
 
-- [ ] Apply the selected editorial-light direction across app, landing and authentication; keep dark themes and verify desktop and phone.
+- [x] Replace the earlier editorial-light direction with restrained Apple-inspired minimal styling.
 
 - [x] Refine Cashow into a restrained Apple-inspired minimal interface; verify desktop and phone.
-- [ ] Prepare the first advertising campaign — goal confirmed: website visits; waiting for audience/markets and budget decisions; do not activate spending.
+- [x] Stop advertising campaign preparation at the user’s request; no ads or spend activated.
+
+- [ ] Set black as the default theme, retain optional light mode, and verify both on desktop and phone.
