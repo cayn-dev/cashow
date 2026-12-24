@@ -1,30 +1,30 @@
 {
-  "version": "2026.12.18",
+  "version": "2026.12.24",
   "notes": {
     "it": [
-      "Nuovo stile chiaro editoriale con superfici avorio e contrasti più netti",
-      "Titoli serif, dashboard più ariosa e navigazione completamente coordinata",
-      "Introduzione, accesso, impostazioni e finestre rinnovati; tema scuro sempre disponibile"
+      "Interfaccia più essenziale: caratteri di sistema, titoli compatti e superfici sobrie",
+      "Rimossi anelli decorativi, titoli serif e animazioni troppo evidenti",
+      "Dashboard, navigazione e introduzione più pulite, senza cambiare le funzioni"
     ],
     "en": [
-      "New editorial light style with ivory surfaces and crisper contrast",
-      "Serif headings, an airier dashboard and fully coordinated navigation",
-      "Redesigned landing, sign-in, settings and dialogs; dark theme still available"
+      "More minimal interface with system typography, compact headings and quiet surfaces",
+      "Removed decorative rings, serif headings and exaggerated motion",
+      "Cleaner dashboard, navigation and welcome page, with all features preserved"
     ],
     "es": [
-      "Nuevo estilo editorial claro con superficies marfil y contraste más nítido",
-      "Títulos serif, panel más espacioso y navegación coordinada",
-      "Presentación, acceso, ajustes y ventanas renovados; tema oscuro disponible"
+      "Interfaz más minimalista con tipografía del sistema, títulos compactos y superficies sobrias",
+      "Sin anillos decorativos, títulos serif ni movimientos exagerados",
+      "Panel, navegación y presentación más limpios, con las mismas funciones"
     ],
     "fr": [
-      "Nouveau style éditorial clair avec surfaces ivoire et contrastes nets",
-      "Titres serif, tableau de bord aéré et navigation coordonnée",
-      "Présentation, connexion, réglages et fenêtres renouvelés ; thème sombre disponible"
+      "Interface épurée avec typographie système, titres compacts et surfaces sobres",
+      "Suppression des anneaux décoratifs, titres à empattements et mouvements excessifs",
+      "Tableau de bord, navigation et accueil simplifiés, sans changer les fonctions"
     ],
     "de": [
-      "Neuer heller Editorial-Stil mit Elfenbeinflächen und klaren Kontrasten",
-      "Serifen-Titel, luftigeres Dashboard und abgestimmte Navigation",
-      "Startseite, Anmeldung, Einstellungen und Dialoge erneuert; dunkles Design weiterhin verfügbar"
+      "Minimalere Oberfläche mit Systemschrift, kompakten Titeln und ruhigen Flächen",
+      "Dekorative Ringe, Serifentitel und übertriebene Bewegungen entfernt",
+      "Übersicht, Navigation und Startseite aufgeräumt; Funktionen bleiben erhalten"
     ]
   }
 }

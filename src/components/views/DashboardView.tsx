@@ -155,7 +155,6 @@ export function DashboardView({
       case 'hero':
         return (
           <section className="balance-card relative overflow-hidden p-6 sm:p-8">
-            <div className="balance-orbit" aria-hidden="true"><span /><span /><span /></div>
             <div className="relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
               <div className="min-w-0">
                 <p className="text-xs font-medium text-muted-foreground mb-5">{t('dashboard.monthlyBalance')}</p>
@@ -278,7 +277,7 @@ export function DashboardView({
     <div className="dashboard-layout space-y-6">
       {/* ===== Fixed header ===== */}
       <div className="flex items-end justify-between gap-4 flex-wrap">
-        <div><p className="text-[11px] uppercase tracking-[0.14em] text-muted-foreground mb-3">{greeting}</p><h1 className="font-display leading-tight text-foreground">
+        <div><p className="text-xs tracking-normal text-muted-foreground mb-3">{greeting}</p><h1 className="font-display leading-tight text-foreground">
           {t('dashboard.title')}
           
         </h1><p className="text-sm text-muted-foreground mt-2">{t('dashboard.subtitle')}</p></div>
@@ -350,9 +349,9 @@ export function DashboardView({
         if (!content && !editMode) return null;
         return (
           <motion.div
-            initial={{ opacity: 0, y: reducedMotion ? 0 : 16 }}
+            initial={reducedMotion || settings.reducedMotion ? false : { opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reducedMotion || settings.reducedMotion ? 0 : 0.5, delay: reducedMotion || settings.reducedMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reducedMotion || settings.reducedMotion ? 0 : 0.3, delay: reducedMotion || settings.reducedMotion ? 0 : index * 0.06, ease: [0.22, 1, 0.36, 1] }}
             key={id}
             draggable={editMode}
             onDragStart={() => setDragId(id)}

@@ -44,8 +44,8 @@ export function StatCard({
     >
       <div className="flex items-start justify-between">
         <div className="space-y-3">
-          <p className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground font-medium">{title}</p>
-          <p data-sensitive className={cn('text-3xl font-display font-semibold tracking-[-0.02em] tabular-nums sensitive-amount', variantStyles[variant])}>
+          <p className="text-xs tracking-normal text-muted-foreground font-medium">{title}</p>
+          <p data-sensitive className={cn('text-3xl font-sans font-semibold tracking-[-0.02em] tabular-nums sensitive-amount', variantStyles[variant])}>
             {value}
           </p>
           {subtitle && (
@@ -53,11 +53,11 @@ export function StatCard({
           )}
         </div>
         <div className={cn(
-          'p-2.5 rounded-[12px] ring-1 ring-inset ring-border/50',
-          variant === 'income' && 'bg-success/10',
-          variant === 'expense' && 'bg-destructive/10',
-          variant === 'primary' && 'bg-primary/10',
-          variant === 'default' && 'bg-muted'
+          'p-1 shrink-0',
+          
+          
+          
+          
         )}>
           <Icon className={cn(
             'w-4 h-4',
