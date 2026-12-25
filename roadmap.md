@@ -17,4 +17,4 @@
 - [x] Refine Cashow into a restrained Apple-inspired minimal interface; verify desktop and phone.
 - [x] Stop advertising campaign preparation at the user’s request; no ads or spend activated.
 
-- [ ] Set black as the default theme, retain optional light mode, and verify both on desktop and phone.
+- [x] Set black as the default theme, retain optional light mode, and verify both on desktop and phone.

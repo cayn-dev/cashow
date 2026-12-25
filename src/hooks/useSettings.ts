@@ -107,7 +107,7 @@ interface Settings {
 }
 
 const SETTINGS_KEY = 'finance_settings';
-const EDITORIAL_THEME_KEY = 'cashow_editorial_light_v1';
+const DEFAULT_DARK_THEME_KEY = 'cashow_minimal_dark_v1';
 
 /** Current month key used for the spending-limit history: 'YYYY-MM'. */
 export function monthKey(d: Date = new Date()): string {
@@ -154,7 +154,7 @@ export const dateFormatLabels: Record<DateFormat, string> = {
 };
 
 const defaultSettings: Settings = {
-  theme: 'light',
+  theme: 'dark',
   accentColorId: 'mono',
   currency: 'EUR',
   currencySymbol: '€',
@@ -216,20 +216,18 @@ const defaultSettings: Settings = {
   experimentalCharts: false,
 };
 
-export function useSettings() {
-  const [settings, setSettings] = useState<Settings>(() => {
-    if (typeof window === 'undefined') return defaultSettings;
-    
-    const stored = localStorage.getItem(SETTINGS_KEY);
+export function loadInitialSettings(storage: Pick<Storage, 'getItem' | 'setItem'>): Settings {
+    const applyDarkDefault = !storage.getItem(DEFAULT_DARK_THEME_KEY);
+    storage.setItem(DEFAULT_DARK_THEME_KEY, 'applied');
+    const stored = storage.getItem(SETTINGS_KEY);
     if (stored) {
       try {
         const parsed = JSON.parse(stored);
         const merged = { ...defaultSettings, ...parsed };
-        // Move existing users to the selected editorial direction once; later choices win.
-        if (!localStorage.getItem(EDITORIAL_THEME_KEY)) {
-          merged.theme = 'light';
-          localStorage.setItem(EDITORIAL_THEME_KEY, 'applied');
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(merged));
+        // Apply the new black default once; subsequent user choices remain unchanged.
+        if (applyDarkDefault) {
+          merged.theme = 'dark';
+          storage.setItem(SETTINGS_KEY, JSON.stringify(merged));
         }
         return merged;
       } catch {
@@ -237,6 +235,12 @@ export function useSettings() {
       }
     }
     return defaultSettings;
+}
+
+export function useSettings() {
+  const [settings, setSettings] = useState<Settings>(() => {
+    if (typeof window === 'undefined') return defaultSettings;
+    return loadInitialSettings(localStorage);
   });
 
   const [isLocked, setIsLocked] = useState(() => {
@@ -264,7 +268,7 @@ export function useSettings() {
     const isLight = settings.theme === 'light';
     root.classList.toggle('light-theme', isLight);
     root.classList.toggle('dark-theme', !isLight);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f7f4ee' : '#080808');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isLight ? '#f7f7f7' : '#000000');
   }, [settings.theme]);
 
   // Apply accent color → updates --primary, --primary-glow, --accent, --ring

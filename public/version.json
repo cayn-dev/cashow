@@ -1,28 +1,28 @@
 {
-  "version": "2026.12.24",
+  "version": "2026.12.25",
   "notes": {
     "it": [
-      "Interfaccia più essenziale: caratteri di sistema, titoli compatti e superfici sobrie",
+      "Tema nero predefinito, testi chiari e superfici grafite; il chiaro resta disponibile",
       "Rimossi anelli decorativi, titoli serif e animazioni troppo evidenti",
       "Dashboard, navigazione e introduzione più pulite, senza cambiare le funzioni"
     ],
     "en": [
-      "More minimal interface with system typography, compact headings and quiet surfaces",
+      "Black default theme, clear text and graphite surfaces; light mode remains available",
       "Removed decorative rings, serif headings and exaggerated motion",
       "Cleaner dashboard, navigation and welcome page, with all features preserved"
     ],
     "es": [
-      "Interfaz más minimalista con tipografía del sistema, títulos compactos y superficies sobrias",
+      "Tema negro predeterminado, texto claro y superficies grafito; el modo claro sigue disponible",
       "Sin anillos decorativos, títulos serif ni movimientos exagerados",
       "Panel, navegación y presentación más limpios, con las mismas funciones"
     ],
     "fr": [
-      "Interface épurée avec typographie système, titres compacts et surfaces sobres",
+      "Thème noir par défaut, texte clair et surfaces graphite ; le mode clair reste disponible",
       "Suppression des anneaux décoratifs, titres à empattements et mouvements excessifs",
       "Tableau de bord, navigation et accueil simplifiés, sans changer les fonctions"
     ],
     "de": [
-      "Minimalere Oberfläche mit Systemschrift, kompakten Titeln und ruhigen Flächen",
+      "Schwarzes Standarddesign mit klarem Text und Graphitflächen; der helle Modus bleibt verfügbar",
       "Dekorative Ringe, Serifentitel und übertriebene Bewegungen entfernt",
       "Übersicht, Navigation und Startseite aufgeräumt; Funktionen bleiben erhalten"
     ]

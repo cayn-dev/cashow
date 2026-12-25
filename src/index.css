@@ -2,16 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ================================================
-   PLATINUM LIQUID GLASS — premium minimal
-   Obsidian near-black + platinum + icy periwinkle
-   Heavy backdrop-blur, iridescent hairlines
-   ================================================ */
+/* Cashow — neutral surfaces and restrained native typography. */
 
 @layer base {
   :root {
     color-scheme: light;
-    --background: 40 12% 97%;
+    --background: 0 0% 97%;
     --foreground: 30 7% 10%;
     --card: 42 33% 99% / 0.88;
     --card-foreground: 30 7% 10%;
@@ -105,14 +101,16 @@
 
   .dark-theme {
     color-scheme: dark;
-    --background: 0 0% 3%;
-    --foreground: 220 20% 97%;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 97%;
     --card: 0 0% 100% / 0.035;
     --card-foreground: 0 0% 97%;
     --card-glass: 0 0% 100% / 0.04;
     --card-border: 0 0% 100% / 0.08;
     --glass-blur: 24px;
     --glass-saturation: 110%;
+    --glass-tint-1: 0 0% 9%;
+    --glass-tint-2: 0 0% 5%;
     --glass-surface: linear-gradient(145deg, hsl(0 0% 100% / 0.075), hsl(0 0% 100% / 0.02));
     --glass-edge: 0 0% 100% / 0.14;
     --glass-sheen: linear-gradient(135deg, hsl(0 0% 100% / 0.22), transparent 45%, hsl(0 0% 100% / 0.06));
@@ -182,7 +180,7 @@
     font-feature-settings: "ss01", "ss02", "cv11";
   }
 
-  /* Display type — Syne */
+  /* Native display typography */
   .font-display, .font-serif,
   h1, h2, h3, h4, h5, h6 {
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
@@ -190,7 +188,7 @@
     letter-spacing: -0.03em;
   }
 
-  /* Italic display fallback — Syne isn't a strong italic, use skew */
+  /* Keep headings plain rather than editorial */
   .font-display.italic, h1.italic, h2.italic {
     font-style: normal;
     letter-spacing: -0.035em;
@@ -1267,20 +1265,20 @@ html { scroll-behavior: smooth; }
 
 /* CASHOW / restrained native interface */
 :root {
-  --surface-raised: 42 33% 99%;
-  --surface-nav: 42 29% 96%;
+  --surface-raised: 0 0% 100%;
+  --surface-nav: 0 0% 97%;
   --surface-highlight: 0 0% 100%;
   --balance-surface: hsl(var(--surface-raised));
 }
 .dark-theme {
-  --surface-raised: 0 0% 8%;
-  --surface-nav: 0 0% 5%;
+  --surface-raised: 0 0% 7%;
+  --surface-nav: 0 0% 4%;
   --surface-highlight: 0 0% 100%;
   --balance-surface: hsl(var(--surface-raised));
 }
 .light-theme {
-  --surface-raised: 42 33% 99%;
-  --surface-nav: 42 29% 96%;
+  --surface-raised: 0 0% 100%;
+  --surface-nav: 0 0% 97%;
   --surface-highlight: 0 0% 100%;
   --balance-surface: hsl(var(--surface-raised));
 }
@@ -1326,6 +1324,10 @@ html { scroll-behavior: smooth; }
   background: hsl(var(--surface-raised) / 0.82) !important;
   box-shadow: 0 1px 0 hsl(0 0% 100% / 0.04) inset, 0 18px 40px -28px hsl(0 0% 0% / 0.7) !important;
 }
+.glass-panel::before,
+.glass-panel::after,
+.glass-panel-elevated::before,
+.glass-panel-elevated::after,
 .cashow-app .glass-panel::before,
 .cashow-app .glass-panel::after,
 .settings-surface .glass-panel::before,
@@ -1361,6 +1363,19 @@ html { scroll-behavior: smooth; }
 }
 
 .cashow-app button { box-shadow: none; }
+.apple-button,
+.apple-button:hover,
+.ai-bubble,
+.ai-bubble:hover {
+  background: hsl(var(--primary));
+  box-shadow: none;
+  transition: background 0.2s var(--ease-fluid), transform 0.2s var(--ease-fluid);
+}
+.apple-button:hover { transform: none; background: hsl(var(--primary) / 0.9); }
+.apple-button::before { display: none; }
+.cashow-app .glow,
+.cashow-app .progress-glow { box-shadow: none; }
+.cashow-app .glow-text { text-shadow: none; }
 .cashow-navigation {
   inset-inline: 0;
   bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -1398,9 +1413,9 @@ html { scroll-behavior: smooth; }
   transition: background 0.35s var(--ease-fluid), transform 0.35s var(--ease-fluid), border-color 0.35s var(--ease-fluid);
 }
 .feature-tile h3 { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', system-ui, sans-serif; font-size: 1.05rem; font-weight: 600; }
-.landing-cta { background: hsl(var(--primary)) !important; color: hsl(var(--primary-foreground)); border-color: hsl(var(--primary)) !important; }
-.landing-cta p { color: hsl(var(--primary-foreground) / 0.68) !important; }
-.landing-cta button { background: hsl(var(--primary-foreground)); color: hsl(var(--primary)); }
+.landing-cta { background: hsl(var(--surface-raised)) !important; color: hsl(var(--foreground)); border-color: hsl(var(--border)) !important; }
+.landing-cta p { color: hsl(var(--muted-foreground)) !important; }
+.landing-cta button { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 
 .auth-screen { color: hsl(var(--foreground)); background: hsl(var(--background)); }
 .auth-screen .glass-panel {
