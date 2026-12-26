@@ -1,30 +1,30 @@
 {
-  "version": "2026.12.25",
+  "version": "2026.12.26",
   "notes": {
     "it": [
-      "Tema nero predefinito, testi chiari e superfici grafite; il chiaro resta disponibile",
-      "Rimossi anelli decorativi, titoli serif e animazioni troppo evidenti",
-      "Dashboard, navigazione e introduzione più pulite, senza cambiare le funzioni"
+      "Barra inferiore semplificata: Dashboard, Movimenti, aggiunta, Budget e Altro",
+      "Stipendio, Risparmi, Conti, Calendario e Impostazioni sono ora raccolti nel menu Altro",
+      "La barra lascia libero il piccolo banner in basso, senza sovrapposizioni"
     ],
     "en": [
-      "Black default theme, clear text and graphite surfaces; light mode remains available",
-      "Removed decorative rings, serif headings and exaggerated motion",
-      "Cleaner dashboard, navigation and welcome page, with all features preserved"
+      "Simplified bottom bar: Dashboard, Transactions, Add, Budget and More",
+      "Salary, Savings, Accounts, Calendar and Settings are now grouped under More",
+      "The bar clears the small banner at the bottom without overlapping it"
     ],
     "es": [
-      "Tema negro predeterminado, texto claro y superficies grafito; el modo claro sigue disponible",
-      "Sin anillos decorativos, títulos serif ni movimientos exagerados",
-      "Panel, navegación y presentación más limpios, con las mismas funciones"
+      "Barra inferior simplificada: Panel, Movimientos, añadir, Presupuesto y Más",
+      "Salario, Ahorros, Cuentas, Calendario y Ajustes ahora están agrupados en Más",
+      "La barra deja libre el pequeño banner inferior, sin superposiciones"
     ],
     "fr": [
-      "Thème noir par défaut, texte clair et surfaces graphite ; le mode clair reste disponible",
-      "Suppression des anneaux décoratifs, titres à empattements et mouvements excessifs",
-      "Tableau de bord, navigation et accueil simplifiés, sans changer les fonctions"
+      "Barre inférieure simplifiée : Tableau de bord, Mouvements, ajout, Budget et Plus",
+      "Salaire, Épargne, Comptes, Calendrier et Réglages sont regroupés dans Plus",
+      "La barre laisse le petit bandeau inférieur libre, sans chevauchement"
     ],
     "de": [
-      "Schwarzes Standarddesign mit klarem Text und Graphitflächen; der helle Modus bleibt verfügbar",
-      "Dekorative Ringe, Serifentitel und übertriebene Bewegungen entfernt",
-      "Übersicht, Navigation und Startseite aufgeräumt; Funktionen bleiben erhalten"
+      "Vereinfachte untere Leiste: Dashboard, Bewegungen, Hinzufügen, Budget und Mehr",
+      "Gehalt, Sparen, Konten, Kalender und Einstellungen sind jetzt unter Mehr gruppiert",
+      "Die Leiste lässt das kleine Banner unten frei und überlappt es nicht"
     ]
   }
 }
