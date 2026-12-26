@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Home, ArrowUpDown, PiggyBank, Wallet, Target, Landmark, Plus, Settings, CalendarDays, ArrowUpRight, MoreHorizontal, Check } from 'lucide-react';
+import { Home, ArrowUpDown, PiggyBank, Wallet, Target, Landmark, Plus, Settings, CalendarDays, ArrowUpRight, ChevronUp, Check } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useFeedback } from '@/hooks/useFeedback';
@@ -21,7 +21,7 @@ interface LiquidTabBarProps {
   className?: string;
 }
 
-/** Desktop sidebar and a five-slot mobile dock; secondary views stay in the More menu. */
+/** Desktop sidebar and a compact mobile menu trigger that leaves the Lovable badge clear. */
 export function LiquidTabBar({ currentView, onViewChange, onAdd, onOpenSettings, className }: LiquidTabBarProps) {
   const { t } = useLanguage();
   const feedback = useFeedback();
@@ -36,43 +36,12 @@ export function LiquidTabBar({ currentView, onViewChange, onAdd, onOpenSettings,
     { id: 'calendar', label: t('nav.calendar'), icon: CalendarDays },
   ];
 
-  const primaryItems = items.filter((item) => ['dashboard', 'transactions', 'budget'].includes(item.id));
-  const secondaryItems = items.filter((item) => !primaryItems.includes(item));
-  const moreActive = secondaryItems.some((item) => item.id === currentView);
+  const currentItem = items.find((item) => item.id === currentView) ?? items[0];
   const settingsLabel = t('settings.title').replace(/[⚙️]/g, '').trim();
 
   const selectView = (view: TabView) => {
     feedback.tap();
     onViewChange(view);
-  };
-
-  const renderMobileItem = (item: (typeof items)[number]) => {
-    const active = currentView === item.id;
-    return (
-      <button
-        key={item.id}
-        type="button"
-        aria-label={item.label}
-        aria-current={active ? 'page' : undefined}
-        onClick={() => selectView(item.id)}
-        className={cn(
-          'mobile-nav-item relative flex h-14 min-w-0 flex-col items-center justify-center rounded-2xl px-1 tap-shrink',
-          active ? 'text-foreground' : 'text-muted-foreground'
-        )}
-      >
-        {active && (
-          <motion.span
-            layoutId="mobile-tab-pill"
-            className="mobile-active-pill absolute inset-0 rounded-2xl"
-            transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-          />
-        )}
-        <span className="relative flex min-w-0 flex-col items-center gap-1">
-          <item.icon className="h-[19px] w-[19px] shrink-0" strokeWidth={1.8} />
-          <span className="mobile-nav-label max-w-full truncate text-[10px] font-medium leading-none">{item.label}</span>
-        </span>
-      </button>
-    );
   };
 
   return (
@@ -83,70 +52,59 @@ export function LiquidTabBar({ currentView, onViewChange, onAdd, onOpenSettings,
       <div className="desktop-brand"><span className="brand-symbol">C<span /></span><span>cashow<span className="text-muted-foreground">.</span></span></div>
       <div className="desktop-nav-caption">{t('dashboard.subtitle')}</div>
 
-      <div className="mobile-nav liquid-bar lg:hidden">
-        {primaryItems.slice(0, 2).map(renderMobileItem)}
-        {onAdd ? (
-          <button
-            type="button"
-            aria-label={t('addTransaction.button')}
-            onClick={() => { feedback.tap(); onAdd(); }}
-            className="mobile-nav-add flex items-center justify-center rounded-full bg-primary text-primary-foreground tap-shrink"
-          >
-            <Plus className="h-5 w-5" strokeWidth={1.9} />
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <button type="button" aria-label={t('nav.menu')} className="mobile-nav-trigger liquid-bar lg:hidden">
+            <currentItem.icon className="h-[17px] w-[17px] shrink-0" strokeWidth={1.8} />
+            <span className="mobile-nav-current">{currentItem.label}</span>
+            <ChevronUp className="h-3.5 w-3.5 shrink-0 text-muted-foreground" strokeWidth={1.8} />
           </button>
-        ) : <span aria-hidden="true" />}
-        {primaryItems.slice(2).map(renderMobileItem)}
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <button
-              type="button"
-              aria-label={t('nav.more')}
-              aria-current={moreActive ? 'page' : undefined}
-              className={cn(
-                'mobile-nav-item relative flex h-14 min-w-0 flex-col items-center justify-center rounded-2xl px-1 tap-shrink',
-                moreActive ? 'text-foreground' : 'text-muted-foreground'
-              )}
-            >
-              {moreActive && (
-                <motion.span
-                  layoutId="mobile-tab-pill"
-                  className="mobile-active-pill absolute inset-0 rounded-2xl"
-                  transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-                />
-              )}
-              <span className="relative flex min-w-0 flex-col items-center gap-1">
-                <MoreHorizontal className="h-[19px] w-[19px] shrink-0" strokeWidth={1.8} />
-                <span className="mobile-nav-label max-w-full truncate text-[10px] font-medium leading-none">{t('nav.more')}</span>
-              </span>
-            </button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent side="top" align="end" sideOffset={12} className="mobile-more-menu w-56 rounded-2xl p-2">
-            {secondaryItems.map((item) => (
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          side="top"
+          align="start"
+          sideOffset={8}
+          collisionPadding={12}
+          className="mobile-nav-menu max-h-[70vh] w-56 overflow-y-auto rounded-2xl p-2 lg:hidden"
+        >
+          {onAdd && (
+            <>
+              <DropdownMenuItem onSelect={() => { feedback.tap(); onAdd(); }} className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3 font-medium">
+                <Plus className="h-4 w-4" strokeWidth={1.8} />
+                <span>{t('addTransaction.button')}</span>
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+            </>
+          )}
+          {items.map((item) => {
+            const active = currentView === item.id;
+            return (
               <DropdownMenuItem
                 key={item.id}
+                aria-current={active ? 'page' : undefined}
                 onSelect={() => selectView(item.id)}
                 className={cn(
                   'flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3',
-                  currentView === item.id && 'bg-accent text-accent-foreground'
+                  active && 'bg-accent text-accent-foreground'
                 )}
               >
                 <item.icon className="h-4 w-4" strokeWidth={1.8} />
                 <span>{item.label}</span>
-                {currentView === item.id && <Check className="ml-auto h-4 w-4" />}
+                {active && <Check className="ml-auto h-4 w-4" />}
               </DropdownMenuItem>
-            ))}
-            {onOpenSettings && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onSelect={() => { feedback.tap(); onOpenSettings(); }} className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3">
-                  <Settings className="h-4 w-4" strokeWidth={1.8} />
-                  <span>{settingsLabel}</span>
-                </DropdownMenuItem>
-              </>
-            )}
-          </DropdownMenuContent>
-        </DropdownMenu>
-      </div>
+            );
+          })}
+          {onOpenSettings && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onSelect={() => { feedback.tap(); onOpenSettings(); }} className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-3">
+                <Settings className="h-4 w-4" strokeWidth={1.8} />
+                <span>{settingsLabel}</span>
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
 
       <div className="liquid-bar nav-items hidden gap-0.5 py-1.5 pl-1.5 pr-3 min-w-0 overflow-x-auto no-scrollbar lg:flex">
         {items.map((item) => {

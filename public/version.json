@@ -1,30 +1,30 @@
 {
-  "version": "2026.12.26",
+  "version": "2026.12.26.1",
   "notes": {
     "it": [
-      "Barra inferiore semplificata: Dashboard, Movimenti, aggiunta, Budget e Altro",
-      "Stipendio, Risparmi, Conti, Calendario e Impostazioni sono ora raccolti nel menu Altro",
-      "La barra lascia libero il piccolo banner in basso, senza sovrapposizioni"
+      "La barra inferiore diventa un piccolo pulsante con la sezione attuale",
+      "Dal pulsante si apre un menu con tutte le sezioni, Nuova transazione e Impostazioni",
+      "Il controllo resta in basso a sinistra e non copre il banner Lovable"
     ],
     "en": [
-      "Simplified bottom bar: Dashboard, Transactions, Add, Budget and More",
-      "Salary, Savings, Accounts, Calendar and Settings are now grouped under More",
-      "The bar clears the small banner at the bottom without overlapping it"
+      "The bottom bar is now a small button showing the current section",
+      "The button opens a menu with every section, New Transaction and Settings",
+      "The control stays at the bottom left and leaves the Lovable badge clear"
     ],
     "es": [
-      "Barra inferior simplificada: Panel, Movimientos, añadir, Presupuesto y Más",
-      "Salario, Ahorros, Cuentas, Calendario y Ajustes ahora están agrupados en Más",
-      "La barra deja libre el pequeño banner inferior, sin superposiciones"
+      "La barra inferior ahora es un pequeño botón con la sección actual",
+      "El botón abre un menú con todas las secciones, Nueva transacción y Ajustes",
+      "El control queda abajo a la izquierda y no cubre el banner de Lovable"
     ],
     "fr": [
-      "Barre inférieure simplifiée : Tableau de bord, Mouvements, ajout, Budget et Plus",
-      "Salaire, Épargne, Comptes, Calendrier et Réglages sont regroupés dans Plus",
-      "La barre laisse le petit bandeau inférieur libre, sans chevauchement"
+      "La barre inférieure devient un petit bouton affichant la section actuelle",
+      "Le bouton ouvre un menu avec toutes les sections, Nouvelle transaction et Réglages",
+      "Le contrôle reste en bas à gauche et ne couvre pas le bandeau Lovable"
     ],
     "de": [
-      "Vereinfachte untere Leiste: Dashboard, Bewegungen, Hinzufügen, Budget und Mehr",
-      "Gehalt, Sparen, Konten, Kalender und Einstellungen sind jetzt unter Mehr gruppiert",
-      "Die Leiste lässt das kleine Banner unten frei und überlappt es nicht"
+      "Die untere Leiste wird zu einer kleinen Schaltfläche mit dem aktuellen Bereich",
+      "Die Schaltfläche öffnet ein Menü mit allen Bereichen, Neuer Transaktion und Einstellungen",
+      "Das Bedienelement bleibt unten links und verdeckt das Lovable-Banner nicht"
     ]
   }
 }
