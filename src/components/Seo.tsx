@@ -1,6 +1,6 @@
 import { Helmet } from "react-helmet-async";
 
-import { siteUrl } from "@/lib/siteConfig";
+const SITE = "https://cashow.lovable.app";
 
 interface SeoProps {
   title: string;
@@ -11,8 +11,7 @@ interface SeoProps {
 }
 
 export function Seo({ title, description, path, image, imageAlt }: SeoProps) {
-  const url = siteUrl(path);
-  const imageUrl = image ? siteUrl(image) : undefined;
+  const url = `${SITE}${path}`;
   return (
     <Helmet>
       <title>{title}</title>
@@ -23,11 +22,11 @@ export function Seo({ title, description, path, image, imageAlt }: SeoProps) {
       <meta property="og:url" content={url} />
       {image && (
         <>
-          <meta property="og:image" content={imageUrl} />
+          <meta property="og:image" content={image} />
           <meta property="og:image:width" content="1200" />
           <meta property="og:image:height" content="630" />
           <meta property="og:image:alt" content={imageAlt || title} />
-          <meta name="twitter:image" content={imageUrl} />
+          <meta name="twitter:image" content={image} />
           <meta name="twitter:image:alt" content={imageAlt || title} />
         </>
       )}

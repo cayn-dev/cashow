@@ -64,7 +64,6 @@ interface Settings {
   firstDayOfWeek: FirstDayOfWeek;
   categoryBudgets: CategoryBudget[];
   // Salary configuration
-  salaryPayday: number | null;
   salaryAmount: number;              // raw amount entered by the user
   salaryFrequency: SalaryFrequency;  // weekly | monthly | yearly
   salaryIsGross: boolean;            // whether the amount entered is gross
@@ -182,7 +181,6 @@ const defaultSettings: Settings = {
   dateFormat: 'dd/MM/yyyy',
   firstDayOfWeek: 'monday',
   categoryBudgets: [],
-  salaryPayday: null,
   salaryAmount: 0,
   salaryFrequency: 'monthly',
   salaryIsGross: false,

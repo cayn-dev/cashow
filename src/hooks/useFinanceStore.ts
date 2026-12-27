@@ -68,6 +68,109 @@ const createBackup = () => {
   }
 };
 
+// Sample data for demo
+const sampleTransactions: Transaction[] = [
+  {
+    id: '1',
+    type: 'income',
+    amount: 2500,
+    category: 'salary',
+    description: 'Stipendio Gennaio',
+    date: new Date(2025, 0, 5),
+    paymentMethod: 'transfer',
+    recurrence: 'monthly',
+    isSalary: true,
+  },
+  {
+    id: '2',
+    type: 'expense',
+    amount: 120,
+    category: 'food',
+    description: 'Spesa settimanale',
+    date: new Date(2025, 0, 3),
+    paymentMethod: 'card',
+    recurrence: 'weekly',
+  },
+  {
+    id: '3',
+    type: 'expense',
+    amount: 45,
+    category: 'transport',
+    description: 'Benzina',
+    date: new Date(2025, 0, 2),
+    paymentMethod: 'card',
+    recurrence: 'none',
+  },
+  {
+    id: '4',
+    type: 'expense',
+    amount: 89,
+    category: 'bills',
+    description: 'Bolletta luce',
+    date: new Date(2025, 0, 1),
+    paymentMethod: 'transfer',
+    recurrence: 'monthly',
+  },
+  {
+    id: '5',
+    type: 'expense',
+    amount: 35,
+    category: 'entertainment',
+    description: 'Netflix + Spotify',
+    date: new Date(2025, 0, 1),
+    paymentMethod: 'card',
+    recurrence: 'monthly',
+  },
+  {
+    id: '6',
+    type: 'income',
+    amount: 2500,
+    category: 'salary',
+    description: 'Stipendio Dicembre',
+    date: new Date(2024, 11, 5),
+    paymentMethod: 'transfer',
+    recurrence: 'monthly',
+    isSalary: true,
+  },
+  {
+    id: '7',
+    type: 'expense',
+    amount: 200,
+    category: 'shopping',
+    description: 'Abbigliamento',
+    date: new Date(2024, 11, 20),
+    paymentMethod: 'card',
+    recurrence: 'none',
+  },
+];
+
+const sampleGoals: SavingsGoal[] = [
+  {
+    id: '1',
+    name: 'Nuovo MacBook',
+    targetAmount: 2000,
+    currentAmount: 850,
+    emoji: '💻',
+    createdAt: new Date(2024, 9, 1),
+  },
+  {
+    id: '2',
+    name: 'Vacanze Estate',
+    targetAmount: 1500,
+    currentAmount: 600,
+    emoji: '🏖️',
+    createdAt: new Date(2024, 10, 1),
+  },
+  {
+    id: '3',
+    name: 'Fondo Emergenza',
+    targetAmount: 5000,
+    currentAmount: 2100,
+    emoji: '🛡️',
+    createdAt: new Date(2024, 6, 1),
+  },
+];
+
 export function useFinanceStore() {
   const isFirstRender = useRef(true);
   const saveTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -91,6 +194,18 @@ export function useFinanceStore() {
     if (backupData && backupData.transactions.length > 0) {
       console.log('Restored from backup');
       return backupData;
+    }
+    
+    // Only use sample data for FIRST TIME users
+    if (!wasInitialized) {
+      localStorage.setItem(INITIALIZED_KEY, 'true');
+      return {
+        transactions: sampleTransactions,
+        savingsGoals: sampleGoals,
+        monthlySalary: 2500,
+        version: CURRENT_VERSION,
+        lastUpdated: new Date().toISOString(),
+      };
     }
     
     return defaultData;
@@ -215,7 +330,7 @@ export function useFinanceStore() {
   const monthlyBalance = monthlyIncome - monthlyExpenses;
 
   const cumulativeSalary = data.transactions
-    .filter(t => t.type === 'income' && t.isSalary)
+    .filter(t => t.isSalary)
     .reduce((sum, t) => sum + t.amount, 0);
 
   const totalSavings = data.savingsGoals.reduce((sum, g) => sum + g.currentAmount, 0);
@@ -331,7 +446,7 @@ export function useFinanceStore() {
     exportDataJson,
     importDataJson,
     savingsGoals: data.savingsGoals,
-    monthlySalary: currentMonthTransactions.filter(t => t.type === 'income' && t.isSalary).reduce((s,t)=>s+t.amount,0) || data.monthlySalary,
+    monthlySalary: data.monthlySalary,
     addTransaction,
     deleteTransaction,
     updateTransaction,

@@ -7,8 +7,6 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "@/hooks/useAuth";
 import { LanguageProvider } from "@/hooks/useLanguage";
 import Index from "./pages/Index";
-import ResetPassword from "./pages/ResetPassword";
-import Terms from "./pages/Terms";
  import Auth from "./pages/Auth";
  import Privacy from "./pages/Privacy";
  import Landing from "./pages/Landing";
@@ -67,9 +65,6 @@ const App = () => (
               <Routes>
                 <Route path="/welcome" element={<Landing />} />
                 <Route path="/auth" element={<Auth />} />
-                <Route path="/terms" element={<Terms />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
-                <Route path="/index" element={<Navigate to="/" replace />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
                 <Route path="/" element={
