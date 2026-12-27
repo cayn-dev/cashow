@@ -5,7 +5,7 @@ import { Transaction, CATEGORY_CONFIG, PAYMENT_METHODS } from '@/types/finance';
 /**
  * Trigger a browser file download from a Blob.
  */
-function downloadBlob(blob: Blob, filename: string) {
+export function downloadBlob(blob: Blob, filename: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

@@ -14,7 +14,8 @@ export function createDemoData(now = new Date()) {
   const transactions: Transaction[] = [
     { id:'demo-salary', type:'income', amount:2150, category:'salary', description:'Stipendio netto · dati demo', date:date(1), paymentMethod:'transfer', recurrence:'none', isSalary:true, bankAccountId:accountId },
     ...entries.map(([day, description, category, amount], i): Transaction => ({id:`demo-expense-${i}`, type:'expense', amount, category, description, date:date(day), paymentMethod:category==='rent'?'transfer':'card', recurrence:'none', bankAccountId:accountId})),
-  ].sort((a,b)=>b.date.getTime()-a.date.getTime() || a.id.localeCompare(b.id));
+  ];
+  transactions.sort((a,b)=>b.date.getTime()-a.date.getTime() || a.id.localeCompare(b.id));
   const goals: SavingsGoal[] = [{ id:'demo-emergency', name:'Fondo emergenze · demo', targetAmount:5000, currentAmount:2000, emoji:'🛟', createdAt:date(1) }];
   const accounts: BankAccount[] = [
     {id:accountId,name:'Conto quotidiano · demo',type:'checking',bank_name:null,icon:'landmark',color:'#8a8a8a',initial_balance:500,current_balance:1692.5,currency:'EUR',is_active:true},
