@@ -23,7 +23,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     if (Object.keys(translations).includes(browserLang)) {
       return browserLang as Language;
     }
-    return 'it';
+    return 'en';
   });
 
   const setLanguage = useCallback((lang: Language) => {
@@ -43,6 +43,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     localStorage.setItem(LANGUAGE_KEY, language);
+    document.documentElement.lang = language;
   }, [language]);
 
   return (

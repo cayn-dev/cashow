@@ -3,6 +3,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/hooks/useLanguage';
 import { toast } from 'sonner';
+import { accountBalances } from '@/lib/demoData';
+import { isDataErasing } from '@/lib/dataErasure';
 
 export interface BankAccount {
   id: string;
@@ -31,7 +33,7 @@ function readLocal(): BankAccount[] {
 
 function writeLocal(list: BankAccount[]) {
   try {
-    localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+    if (!isDataErasing()) localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
   } catch {
     /* storage unavailable */
   }
@@ -48,7 +50,9 @@ export function useBankAccounts() {
 
   const fetchAccounts = useCallback(async () => {
     if (localMode) {
-      setAccounts(readLocal());
+      let transactions = [];
+      try { transactions = JSON.parse(localStorage.getItem('finance_data') || '{}').transactions || []; } catch { /* empty */ }
+      setAccounts(accountBalances(readLocal(), transactions));
       setLoading(false);
       return;
     }

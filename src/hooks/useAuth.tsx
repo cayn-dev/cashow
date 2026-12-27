@@ -3,6 +3,7 @@ import { tt } from '@/lib/i18nToast';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { seedGuestDemo } from '@/lib/demoData';
 
 const GUEST_MODE_KEY = 'finance_guest_mode';
 
@@ -17,11 +18,13 @@ interface AuthContextType {
   enterGuestMode: () => void;
   exitGuestMode: () => void;
   isAuthenticated: boolean;
+  isRecovery: boolean;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [isRecovery, setIsRecovery] = useState(() => new URLSearchParams(window.location.search).get("mode") === "reset");
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
@@ -32,6 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
+        if (event === "PASSWORD_RECOVERY") setIsRecovery(true);
         setSession(session);
         setUser(session?.user ?? null);
         if (session) {
@@ -47,7 +51,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(session);
       setUser(session?.user ?? null);
       setLoading(false);
-    });
+    }).catch(() => { setLoading(false); toast.error(tt('toast.loadError')); });
 
     return () => subscription.unsubscribe();
   }, []);
@@ -109,11 +113,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
+    const { error } = await supabase.auth.signOut();
+    if (error) throw error;
+    localStorage.removeItem('finance_cache');
+    sessionStorage.removeItem('pin_verified');
+    setIsRecovery(false);
     toast.info(tt('toast.signedOut'));
   }, []);
 
   const enterGuestMode = useCallback(() => {
+    seedGuestDemo();
     setIsGuest(true);
     localStorage.setItem(GUEST_MODE_KEY, 'true');
   }, []);
@@ -136,6 +145,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         enterGuestMode,
         exitGuestMode,
         isAuthenticated: !!session,
+        isRecovery,
       }}
     >
       {children}
