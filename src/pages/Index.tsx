@@ -112,7 +112,7 @@ const Index = () => {
             viewLabel={viewLabel}
           />
 
-          <main className="app-main flex-1 px-4 sm:px-8 lg:px-10 py-8 pb-28 max-w-[1480px] w-full mx-auto">
+          <main className="app-main flex-1 px-4 sm:px-8 lg:px-10 py-8 pb-32 max-w-[1480px] w-full mx-auto">
             {currentView === 'dashboard' && (
               <DashboardView
                 monthlyIncome={store.monthlyIncome}

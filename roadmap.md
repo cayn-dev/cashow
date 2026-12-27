@@ -18,5 +18,3 @@
 - [x] Stop advertising campaign preparation at the user’s request; no ads or spend activated.
 
 - [x] Set black as the default theme, retain optional light mode, and verify both on desktop and phone.
-
-- [x] Simplify the mobile dock into five controls, group secondary views under More, and keep it clear of the Lovable badge.

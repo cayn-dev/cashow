@@ -1,30 +1,30 @@
 {
-  "version": "2026.12.26.1",
+  "version": "2026.12.25",
   "notes": {
     "it": [
-      "La barra inferiore diventa un piccolo pulsante con la sezione attuale",
-      "Dal pulsante si apre un menu con tutte le sezioni, Nuova transazione e Impostazioni",
-      "Il controllo resta in basso a sinistra e non copre il banner Lovable"
+      "Tema nero predefinito, testi chiari e superfici grafite; il chiaro resta disponibile",
+      "Rimossi anelli decorativi, titoli serif e animazioni troppo evidenti",
+      "Dashboard, navigazione e introduzione più pulite, senza cambiare le funzioni"
     ],
     "en": [
-      "The bottom bar is now a small button showing the current section",
-      "The button opens a menu with every section, New Transaction and Settings",
-      "The control stays at the bottom left and leaves the Lovable badge clear"
+      "Black default theme, clear text and graphite surfaces; light mode remains available",
+      "Removed decorative rings, serif headings and exaggerated motion",
+      "Cleaner dashboard, navigation and welcome page, with all features preserved"
     ],
     "es": [
-      "La barra inferior ahora es un pequeño botón con la sección actual",
-      "El botón abre un menú con todas las secciones, Nueva transacción y Ajustes",
-      "El control queda abajo a la izquierda y no cubre el banner de Lovable"
+      "Tema negro predeterminado, texto claro y superficies grafito; el modo claro sigue disponible",
+      "Sin anillos decorativos, títulos serif ni movimientos exagerados",
+      "Panel, navegación y presentación más limpios, con las mismas funciones"
     ],
     "fr": [
-      "La barre inférieure devient un petit bouton affichant la section actuelle",
-      "Le bouton ouvre un menu avec toutes les sections, Nouvelle transaction et Réglages",
-      "Le contrôle reste en bas à gauche et ne couvre pas le bandeau Lovable"
+      "Thème noir par défaut, texte clair et surfaces graphite ; le mode clair reste disponible",
+      "Suppression des anneaux décoratifs, titres à empattements et mouvements excessifs",
+      "Tableau de bord, navigation et accueil simplifiés, sans changer les fonctions"
     ],
     "de": [
-      "Die untere Leiste wird zu einer kleinen Schaltfläche mit dem aktuellen Bereich",
-      "Die Schaltfläche öffnet ein Menü mit allen Bereichen, Neuer Transaktion und Einstellungen",
-      "Das Bedienelement bleibt unten links und verdeckt das Lovable-Banner nicht"
+      "Schwarzes Standarddesign mit klarem Text und Graphitflächen; der helle Modus bleibt verfügbar",
+      "Dekorative Ringe, Serifentitel und übertriebene Bewegungen entfernt",
+      "Übersicht, Navigation und Startseite aufgeräumt; Funktionen bleiben erhalten"
     ]
   }
 }
