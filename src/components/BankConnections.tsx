@@ -1,3 +1,4 @@
+import { invokeAppService } from "@/lib/appServices";
 import { useCallback, useEffect, useState } from 'react';
 import { Building2, Link2, Loader2, RefreshCw, Search, Trash2 } from 'lucide-react';
 import { GlassCard } from '@/components/GlassCard';
@@ -31,7 +32,7 @@ interface Connection {
 const db = supabase as any;
 
 async function callBankLink(action: string, params: Record<string, unknown> = {}) {
-  const { data, error } = await supabase.functions.invoke('bank-link', {
+  const { data, error } = await invokeAppService('bank-link', {
     body: { action, ...params },
   });
   if (error) {

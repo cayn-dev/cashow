@@ -30,7 +30,7 @@ interface AIChatDialogProps {
   currencySymbol?: string;
 }
 
-const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/finance-ai-chat`;
+const CHAT_URL = '/api/finance-ai-chat';
 
 export function AIChatDialog({
   transactions,
@@ -246,6 +246,7 @@ ${goals || 'Nessun obiettivo impostato'}
 
           try {
             const parsed = JSON.parse(jsonStr);
+            if(parsed.error || parsed.type === 'error') throw new Error(parsed.error?.message || 'AI request failed');
             const content = parsed.choices?.[0]?.delta?.content;
             if (content) {
               assistantContent += content;
@@ -258,7 +259,8 @@ ${goals || 'Nessun obiettivo impostato'}
                 return newMessages;
               });
             }
-          } catch {
+          } catch(error) {
+            if(error instanceof Error && !(error instanceof SyntaxError)) throw error;
             textBuffer = line + '\n' + textBuffer;
             break;
           }
@@ -275,6 +277,7 @@ ${goals || 'Nessun obiettivo impostato'}
           if (jsonStr === '[DONE]') continue;
           try {
             const parsed = JSON.parse(jsonStr);
+            if(parsed.error || parsed.type === 'error') throw new Error(parsed.error?.message || 'AI request failed');
             const content = parsed.choices?.[0]?.delta?.content;
             if (content) {
               assistantContent += content;

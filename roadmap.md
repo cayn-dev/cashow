@@ -18,3 +18,7 @@
 - [x] Stop advertising campaign preparation at the user’s request; no ads or spend activated.
 
 - [x] Set black as the default theme, retain optional light mode, and verify both on desktop and phone.
+
+- [ ] Complete the interrupted TanStack upgrade: theme, routes, authentication, service migration and four verification gates.
+- [ ] Android app for Google Play — waits for completed web upgrade and mobile project availability.
+- [ ] Compact navigation, separate + and aligned AI button — deferred until migration is complete.

@@ -1,0 +1,46 @@
+{
+  "functions": [
+    {
+      "name": "bank-link",
+      "classification": "internal-only",
+      "signal": "Internal calls in Index and BankConnections; custom JSON error statuses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "delete-account",
+      "classification": "internal-only",
+      "signal": "SettingsDialog invokes explicitly authenticated deletion; custom response statuses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "finance-ai-chat",
+      "classification": "internal-only",
+      "signal": "AIChatDialog fetches streaming custom response",
+      "outcome": "migrated"
+    },
+    {
+      "name": "scan-receipt",
+      "classification": "internal-only",
+      "signal": "AddTransactionDialog invokes custom response statuses",
+      "outcome": "migrated"
+    },
+    {
+      "name": "mcp",
+      "classification": "MCP server",
+      "signal": "External JSON-RPC MCP endpoint and OAuth issuer",
+      "outcome": "left"
+    },
+    {
+      "name": "process-recurring",
+      "classification": "cron target",
+      "signal": "Authenticates x-cron-secret; automated recurring processing",
+      "outcome": "left"
+    },
+    {
+      "name": "send-push",
+      "classification": "cron target",
+      "signal": "Accepts authenticated user or x-cron-secret for automated push",
+      "outcome": "left"
+    }
+  ]
+}

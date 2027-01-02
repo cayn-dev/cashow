@@ -1,3 +1,4 @@
+import { invokeAppService } from "@/lib/appServices";
 import { ReceiptScanAnimation } from '@/components/ReceiptScanAnimation';
 import { useState, useEffect, useRef } from 'react';
 import {
@@ -130,7 +131,7 @@ export function AddTransactionDialog({ onAdd, onEdit, transaction, trigger, open
     setScanNote(null);
     try {
       const image = await fileToCompressedDataUrl(file);
-      const { data, error } = await supabase.functions.invoke('scan-receipt', { body: { image } });
+      const { data, error } = await invokeAppService('scan-receipt', { body: { image } });
       if (error) throw error;
       const r = (data as any)?.receipt;
       if (!r) throw new Error('no_data');

@@ -39,7 +39,7 @@ export function usePushNotifications() {
     setIsSupported(supported);
 
     if (supported) {
-      navigator.serviceWorker.register('/sw.js').then((reg) => {
+      navigator.serviceWorker.register('/push-sw.js', { scope: '/push/' }).then((reg) => {
         setRegistration(reg);
         reg.pushManager.getSubscription().then((sub) => {
           setIsSubscribed(!!sub);

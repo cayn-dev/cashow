@@ -1,5 +1,6 @@
+import { invokeAppService } from "@/lib/appServices";
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from '@/lib/router-compat';
 import { useLanguage, LANGUAGES } from '@/hooks/useLanguage';
 import {
   Dialog,
@@ -112,7 +113,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
     beginDataErasure();
     try {
       if (isAuthenticated && !isGuest) {
-        const { data, error } = await supabase.functions.invoke('delete-account', { body: { action } });
+        const { data, error } = await invokeAppService('delete-account', { body: { action } });
         if (error || data?.success !== true) throw error ?? new Error('Deletion failed');
       } else if (action === 'account') {
         throw new Error('No account');
@@ -528,7 +529,7 @@ export function SettingsDialog({ open, onOpenChange }: SettingsDialogProps) {
                     >
                       {isActive && (
                         <span className="absolute inset-0 flex items-center justify-center">
-                          <span className="w-2 h-2 rounded-full bg-white shadow-sm" />
+                          <span className="w-2 h-2 rounded-full bg-white shadow-xs" />
                         </span>
                       )}
                     </button>

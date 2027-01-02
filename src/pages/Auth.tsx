@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from '@/lib/router-compat';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage, LANGUAGES } from '@/hooks/useLanguage';
 import { lovable } from '@/integrations/lovable/index';

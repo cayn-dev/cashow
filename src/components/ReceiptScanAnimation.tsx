@@ -17,7 +17,7 @@ export function ReceiptScanAnimation({ label }: { label: string }) {
       animate={{ opacity: 1, scale: 1 }}
       className="flex flex-col items-center gap-3 py-3"
     >
-      <div className="relative w-40 overflow-hidden rounded-lg border border-border bg-card px-4 py-4 shadow-sm">
+      <div className="relative w-40 overflow-hidden rounded-lg border border-border bg-card px-4 py-4 shadow-xs">
         <div className="space-y-2.5">
           {ROWS.map((r, i) => (
             <div key={i} className="flex items-center gap-2">
@@ -41,7 +41,7 @@ export function ReceiptScanAnimation({ label }: { label: string }) {
         </div>
         {/* scanning beam */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-primary/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 h-8 bg-linear-to-b from-transparent via-primary/25 to-transparent"
           animate={{ top: ['-20%', '100%'] }}
           transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut', repeatType: 'reverse' }}
         />

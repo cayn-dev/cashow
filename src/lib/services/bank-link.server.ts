@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { createClient } from "@supabase/supabase-js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -15,8 +15,8 @@ function json(body: unknown, status = 200) {
 }
 
 async function gcToken(): Promise<string> {
-  const secret_id = Deno.env.get("GOCARDLESS_SECRET_ID");
-  const secret_key = Deno.env.get("GOCARDLESS_SECRET_KEY");
+  const secret_id = process.env["GOCARDLESS_SECRET_ID"];
+  const secret_key = process.env["GOCARDLESS_SECRET_KEY"];
   if (!secret_id || !secret_key) throw new Error("GoCardless credentials not configured");
   const res = await fetch(`${GC}/token/new/`, {
     method: "POST",
@@ -42,14 +42,14 @@ async function gc(path: string, token: string, init: RequestInit = {}) {
   return text ? JSON.parse(text) : null;
 }
 
-Deno.serve(async (req) => {
+export async function handleBankLink(req: Request) {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
     const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_ANON_KEY")!,
+      process.env["SUPABASE_URL"]!,
+      process.env["SUPABASE_ANON_KEY"]!,
       { global: { headers: { Authorization: authHeader } } },
     );
     const { data: userData } = await supabase.auth.getUser();
@@ -199,4 +199,4 @@ Deno.serve(async (req) => {
     console.error("bank-link error:", message);
     return json({ error: "bank_link_failed", details: message }, 500);
   }
-});
+}

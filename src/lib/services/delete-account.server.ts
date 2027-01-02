@@ -1,11 +1,11 @@
-import { createClient } from 'npm:@supabase/supabase-js@2';
-import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
-import { handleDeletion } from './handler.ts';
+import { createClient } from "@supabase/supabase-js";
+const corsHeaders: Record<string,string> = {};
+import { handleDeletion } from './deletion-handler';
 
-Deno.serve((req) => handleDeletion(req, {
+export const handleDeleteAccount = (req: Request) => handleDeletion(req, {
   authenticate: async (authorization) => {
-    const url = Deno.env.get('SUPABASE_URL');
-    const key = Deno.env.get('SUPABASE_ANON_KEY');
+    const url = process.env["SUPABASE_URL"];
+    const key = process.env["SUPABASE_ANON_KEY"];
     if (!url || !key) throw new Error('Missing configuration');
     const client = createClient(url, key, { global: { headers: { Authorization: authorization } }, auth: { persistSession: false } });
     const { data, error } = await client.auth.getUser();
@@ -20,11 +20,11 @@ Deno.serve((req) => handleDeletion(req, {
     const { error } = await adminClient().auth.admin.deleteUser(userId);
     if (error) throw error;
   },
-}, corsHeaders));
+}, corsHeaders);
 
 function adminClient() {
-  const url = Deno.env.get('SUPABASE_URL');
-  const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const url = process.env["SUPABASE_URL"];
+  const key = process.env["SUPABASE_SERVICE_ROLE_KEY"];
   if (!url || !key) throw new Error('Missing configuration');
   return createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
 }

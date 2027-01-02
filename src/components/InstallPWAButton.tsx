@@ -78,26 +78,26 @@ export function InstallPWAButton() {
           {ios ? (
             <ol className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">1</span>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">1</span>
                 <span className="pt-1">{t('install.ios1')} <Share className="inline w-4 h-4 mx-1 align-text-bottom" /></span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">2</span>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">2</span>
                 <span className="pt-1">{t('install.ios2')} <Plus className="inline w-4 h-4 mx-1 align-text-bottom" /></span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">3</span>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">3</span>
                 <span className="pt-1">{t('install.ios3')}</span>
               </li>
             </ol>
           ) : (
             <ol className="space-y-3 text-sm">
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">1</span>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">1</span>
                 <span className="pt-1">{t('install.and1')}</span>
               </li>
               <li className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">2</span>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-primary/15 text-primary flex items-center justify-center font-semibold">2</span>
                 <span className="pt-1">{t('install.and2')}</span>
               </li>
             </ol>

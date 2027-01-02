@@ -1,0 +1,7 @@
+import { z } from "zod";
+const languages = z.enum(["it","en","es","fr","de"]);
+export const chatInput=z.object({messages:z.array(z.object({role:z.enum(["user","assistant"]),content:z.string().max(50000)})).min(1).max(100),financialContext:z.string().max(100000).optional(),stream:z.boolean().optional(),language:languages.optional()});
+export const receiptInput=z.object({image:z.string().max(12000000).regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/)});
+export const deleteInput=z.object({action:z.enum(["data","account"])});
+export const bankInput=z.object({action:z.enum(["institutions","connect","sync","disconnect"]),country:z.string().length(2).optional(),institutionId:z.string().max(300).optional(),institutionName:z.string().max(300).optional(),institutionLogo:z.string().url().optional(),redirect:z.string().url().optional(),requisitionId:z.string().max(300).optional(),connectionId:z.string().uuid().optional()});
+export const receiptOutput=z.object({amount:z.number().nonnegative(),description:z.string(),category:z.enum(["food","groceries","restaurant","transport","fuel","shopping","online_shopping","bills","utilities","rent","entertainment","subscriptions","health","pharmacy","travel","education","gifts","insurance","other"]),date:z.string(),merchant:z.string(),location:z.string(),currency:z.string(),items:z.array(z.string()),paymentMethod:z.enum(["card","cash","paypal","transfer","unknown"])});

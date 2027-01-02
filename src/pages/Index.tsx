@@ -1,3 +1,4 @@
+import { invokeAppService } from "@/lib/appServices";
 import { useState, useMemo, useEffect } from 'react';
 import { useSupabaseFinanceStore } from '@/hooks/useSupabaseFinanceStore';
 import { useFinanceStore } from '@/hooks/useFinanceStore';
@@ -41,7 +42,7 @@ const Index = () => {
     if (params.get('bank') !== 'connected') return;
     window.history.replaceState({}, '', window.location.pathname);
     toast.info(t('bank.connectedToast'));
-    supabase.functions.invoke('bank-link', { body: { action: 'sync' } }).then(({ data, error }) => {
+    invokeAppService('bank-link', { body: { action: 'sync' } }).then(({ data, error }) => {
       if (error) {
         toast.error(t('bank.errorSync'));
         return;

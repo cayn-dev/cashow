@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'bun:test';
-import { handleDeletion } from './handler';
+import { describe, it, expect } from 'vitest';
+import { handleDeletion } from './deletion-handler';
 
 const request = (action: string) => new Request('http://localhost/delete', {
   method: 'POST', headers: { Authorization: 'Bearer test' }, body: JSON.stringify({ action }),
